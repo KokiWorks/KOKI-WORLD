@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="KOKI TOOLBOX 読書貯金。ISBNバーコードで本を登録し、読んだページ数を仮想貯金に変えよう。">
+<title>読書貯金 | KOKI TOOLBOX</title>
+<style>
+:root{--navy:#101b2d;--navy2:#1b304b;--ink:#182438;--muted:#718096;--line:#e4eaf1;--paper:#f5f7fa;--blue:#42688e;--gold:#c8a66b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.65}button,input{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:#fff;padding:18px 22px}.topin{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.15em}.brand small{display:block;font-size:9px;color:#b8c8da;letter-spacing:.22em;font-weight:500}.back{color:#d7e2ee;font-size:12px;text-decoration:none;border:1px solid #ffffff45;padding:7px 11px;border-radius:6px}.wrap{max-width:1050px;margin:36px auto;padding:0 20px}.intro{margin-bottom:22px}.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.22em}.intro h1{font-family:Georgia,"Yu Mincho",serif;font-size:clamp(30px,5vw,43px);font-weight:500;margin:7px 0}.intro p{margin:0;color:var(--muted);font-size:13px}.summary{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin:24px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}.stat.main{background:linear-gradient(125deg,var(--navy),var(--navy2));color:white;border:0}.stat-label{font-size:11px;color:var(--muted)}.main .stat-label{color:#c2d1e0}.amount{font-size:clamp(27px,5vw,38px);font-weight:750;letter-spacing:-.03em;margin-top:4px}.stat-sub{font-size:10px;color:#c2d1e0}.stat-num{font-size:25px;font-weight:700;margin-top:7px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 5px}.desc{font-size:11px;color:var(--muted);margin:0 0 17px}.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:12px}.primary{background:var(--navy);color:white}.secondary{background:#edf2f7;color:var(--navy)}.scanrow{display:flex;gap:8px;flex-wrap:wrap}.video-wrap{display:none;background:#0b1422;border-radius:10px;overflow:hidden;margin:12px 0;position:relative}.video-wrap video{width:100%;max-height:300px;display:block;object-fit:cover}.field{display:block;font-size:11px;font-weight:700;margin:13px 0 6px}.input{width:100%;border:1px solid #d8e0e9;border-radius:8px;padding:11px 12px;background:white;color:var(--ink);outline:none}.input:focus{border-color:#7696b8;box-shadow:0 0 0 3px #7696b81c}.isbnrow{display:flex;gap:8px}.isbnrow .input{flex:1;min-width:0}.hint{font-size:10px;color:var(--muted);margin-top:7px}.book{display:none;gap:15px;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:15px;background:#fbfcfe}.cover{width:82px;height:112px;object-fit:cover;background:#e8edf3;border-radius:5px;flex-shrink:0}.booktitle{font-weight:750;font-size:14px}.bookmeta{font-size:11px;color:var(--muted);margin-top:3px}.bookstatus{font-size:10px;color:#52769a;margin-top:8px}.pages{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pages .field{margin-top:5px}.addbtn{width:100%;margin-top:14px}.history-empty{color:var(--muted);font-size:12px;text-align:center;padding:25px 10px}.history-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.mini-cover{width:40px;height:56px;object-fit:cover;background:#e8edf3;border-radius:4px;flex-shrink:0}.history-info{min-width:0;flex:1}.history-title{font-size:12px;font-weight:700;overflow-wrap:anywhere}.history-meta{font-size:10px;color:var(--muted);margin-top:3px}.history-money{font-size:13px;font-weight:800;white-space:nowrap;color:#42688e}.note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}.toast{font-size:11px;margin-top:10px;min-height:18px;color:#42688e}.footer{text-align:center;color:#9aa7b6;font-size:10px;padding:20px}.danger{color:#9b4d4d;background:#fbefef}.smalllink{font-size:10px;color:var(--muted);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+@media(max-width:760px){.wrap{margin:25px auto}.summary{grid-template-columns:1fr 1fr}.stat.main{grid-column:1/-1}.layout{grid-template-columns:1fr}.panel{padding:17px}.top{padding:15px}.intro h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="../" style="color:white;text-decoration:none">KOKI TOOLBOX<small>YOUR EVERYDAY DIGITAL TOOLKIT</small></a><a class="back" href="../">← TOOLBOX</a></div></header>
+<main class="wrap">
+<div class="intro"><div class="eyebrow">READING SAVINGS / 001</div><h1>読書貯金</h1><p>読んだページが、仮想貯金に変わる。1ページ読むごとに10円を積み立てよう。</p></div>
+<section class="summary" aria-label="貯金サマリー">
+<div class="stat main"><div class="stat-label">TOTAL SAVINGS / 仮想貯金額</div><div class="amount" id="totalMoney">¥0</div><div class="stat-sub">読んだページ数 × 10円</div></div>
+<div class="stat"><div class="stat-label">READ PAGES</div><div class="stat-num" id="totalPages">0 <small style="font-size:11px;font-weight:500">ページ</small></div></div>
+<div class="stat"><div class="stat-label">BOOKS</div><div class="stat-num" id="bookCount">0 <small style="font-size:11px;font-weight:500">冊</small></div></div>
+</section>
+<div class="layout">
+<div>
+<section class="panel">
+<h2>① 本を登録する</h2><p class="desc">本の裏表紙にあるISBNバーコードを読み取ると、タイトルや著者などを自動検索するよ。</p>
+<div class="scanrow"><button class="btn primary" id="startScan">▦ カメラでバーコードを読む</button><button class="btn secondary" id="stopScan" style="display:none">スキャンを終了</button></div>
+<div class="video-wrap" id="videoWrap"><video id="video" playsinline muted></video></div>
+<div class="hint">※カメラの使用には許可が必要です。HTTPS対応ブラウザで利用してね。</div>
+<label class="field" for="isbn">ISBNを手入力することもできます</label>
+<div class="isbnrow"><input class="input" id="isbn" inputmode="numeric" placeholder="例：9784101010014" maxlength="17"><button class="btn secondary" id="lookup">検索</button></div>
+<div class="toast" id="scanMessage" role="status"></div>
+<div class="book" id="bookCard"><img class="cover" id="cover" alt="本の表紙"><div><div class="booktitle" id="bookTitle"></div><div class="bookmeta" id="bookAuthor"></div><div class="bookmeta" id="bookPages"></div><div class="bookstatus" id="bookIsbn"></div></div></div>
+</section>
+<section class="panel">
+<h2>② 読んだページを記録</h2><p class="desc">今回読んだページ数を入力して登録。貯金額は自動で計算されるよ。</p>
+<label class="field" for="readPages">今回読んだページ数</label><input class="input" id="readPages" type="number" min="1" step="1" placeholder="例：25">
+<div class="hint">貯金予定：<strong id="previewMoney">¥0</strong>（1ページ＝10円）</div>
+<button class="btn primary addbtn" id="addReading" disabled>読書記録を追加する</button>
+<div class="toast" id="saveMessage" role="status"></div>
+</section>
+</div>
+<aside>
+<section class="panel"><h2>読書履歴</h2><p class="desc">これまでに登録した読書記録。</p><div id="history"><div class="history-empty">まだ記録がないよ。最初の1冊を登録してみよう！</div></div><button class="smalllink" id="clearData" style="margin-top:15px">記録をすべてリセット</button></section>
+<section class="panel"><h2>貯金ルール</h2><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#718096">1ページあたり</span><strong style="font-size:23px;color:#42688e">10円</strong></div><p class="note">これは実際のお金を移動するものではなく、読書量に応じた「仮想貯金」の記録だよ。データはこのブラウザ内に保存されるため、別の端末やブラウザとは自動同期されません。</p></section>
+</aside>
+</div>
+</main>
+<footer class="footer">KOKI TOOLBOX · READ MORE, SAVE MORE.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='koki_reading_savings_v1';
+let records=[];let selectedBook=null;let stream=null;let detector=null;let scanActive=false;
+try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[];}catch{records=[];}
+const yen=n=>'¥'+Number(n||0).toLocaleString('ja-JP');
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render();}
+function render(){
+ const pages=records.reduce((s,r)=>s+r.readPages,0);
+ $('totalMoney').textContent=yen(pages*10);$('totalPages').innerHTML=pages.toLocaleString('ja-JP')+' <small style="font-size:11px;font-weight:500">ページ</small>';
+ $('bookCount').innerHTML=new Set(records.map(r=>r.isbn||r.title)).size+' <small style="font-size:11px;font-weight:500">冊</small>';
+ const box=$('history');box.innerHTML='';
+ if(!records.length){box.innerHTML='<div class="history-empty">まだ記録がないよ。最初の1冊を登録してみよう！</div>';return;}
+ [...records].reverse().forEach(r=>{const item=document.createElement('div');item.className='history-item';const img=document.createElement('img');img.className='mini-cover';img.alt='';img.src=r.cover||'';img.onerror=()=>{img.style.visibility='hidden';};const info=document.createElement('div');info.className='history-info';const title=document.createElement('div');title.className='history-title';title.textContent=r.title;const meta=document.createElement('div');meta.className='history-meta';meta.textContent=r.date+' · '+r.readPages+'ページ';info.append(title,meta);const money=document.createElement('div');money.className='history-money';money.textContent='+'+yen(r.readPages*10);item.append(img,info,money);box.append(item);});
+}
+function normalizeISBN(v){return v.replace(/[^0-9Xx]/g,'').toUpperCase();}
+async function lookupBook(raw){
+ const isbn=normalizeISBN(raw);if(!/^(97[89])\d{10}$/.test(isbn)){ $('scanMessage').textContent='ISBN-13（978または979から始まる13桁）を入力してね。';return;}
+ $('scanMessage').textContent='本の情報を検索中…';$('bookCard').style.display='none';$('addReading').disabled=true;selectedBook=null;
+ try{
+  let book=null;
+  const ol=await fetch('https://openlibrary.org/api/books?bibkeys=ISBN:'+isbn+'&jscmd=data&format=json');
+  if(ol.ok){const data=await ol.json();book=data['ISBN:'+isbn]||null;}
+  let title=book?.title||'',authors=(book?.authors||[]).map(a=>a.name).join('、'),cover=book?.cover?.medium||book?.cover?.small||'',pages=book?.number_of_pages||'';
+  if(!title){
+   const g=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn);if(g.ok){const d=await g.json();const v=d.items?.[0]?.volumeInfo;if(v){title=v.title||'';authors=(v.authors||[]).join('、');cover=v.imageLinks?.thumbnail||'';pages=v.pageCount||'';}}
+  }
+  if(!title){$('scanMessage').textContent='本の情報が見つからなかったよ。ISBNを確認するか、もう一度試してね。';return;}
+  selectedBook={isbn,title,authors,cover:cover.replace('http://','https://'),pages};
+  $('cover').src=selectedBook.cover||'';$('cover').style.visibility=selectedBook.cover?'visible':'hidden';
+  $('bookTitle').textContent=title;$('bookAuthor').textContent=authors||'著者情報なし';$('bookPages').textContent=pages?'全'+pages+'ページ':'総ページ数：情報なし';$('bookIsbn').textContent='ISBN '+isbn;
+  $('bookCard').style.display='flex';$('scanMessage').textContent='本が見つかったよ！読んだページ数を入力してね。';$('addReading').disabled=false;$('isbn').value=isbn;
+ }catch(e){$('scanMessage').textContent='検索に失敗したよ。インターネット接続を確認してね。';}
+}
+$('lookup').addEventListener('click',()=>lookupBook($('isbn').value));
+$('isbn').addEventListener('keydown',e=>{if(e.key==='Enter')lookupBook($('isbn').value);});
+$('readPages').addEventListener('input',()=>{const n=Math.max(0,Math.floor(Number($('readPages').value)||0));$('previewMoney').textContent=yen(n*10);});
+$('addReading').addEventListener('click',()=>{
+ if(!selectedBook)return;const n=Math.floor(Number($('readPages').value));if(!Number.isSafeInteger(n)||n<1||n>100000){$('saveMessage').textContent='1〜100,000ページの範囲で入力してね。';return;}
+ records.push({...selectedBook,readPages:n,date:new Date().toLocaleDateString('ja-JP')});
+ try{save();$('saveMessage').textContent=yen(n*10)+'を仮想貯金に追加したよ！';$('readPages').value='';$('previewMoney').textContent=yen(0);$('bookCard').style.display='none';$('addReading').disabled=true;selectedBook=null;}catch(e){$('saveMessage').textContent='保存できなかったよ。ブラウザの保存設定を確認してね。';}
+});
+async function stopCamera(){scanActive=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('video').srcObject=null;$('videoWrap').style.display='none';$('stopScan').style.display='none';$('startScan').style.display='inline-block';}
+$('stopScan').addEventListener('click',stopCamera);
+$('startScan').addEventListener('click',async()=>{
+ if(!('BarcodeDetector'in window)){ $('scanMessage').textContent='このブラウザはバーコードのカメラ読み取りに未対応みたい。下のISBN手入力を使ってね。';return;}
+ try{
+  detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  $('video').srcObject=stream;$('videoWrap').style.display='block';$('startScan').style.display='none';$('stopScan').style.display='inline-block';await $('video').play();scanActive=true;$('scanMessage').textContent='バーコードをカメラに映してね。';
+  const scan=async()=>{if(!scanActive)return;try{const codes=await detector.detect($('video'));const code=codes.find(c=>/^97[89]\d{10}$/.test(normalizeISBN(c.rawValue)));if(code){const value=normalizeISBN(code.rawValue);await stopCamera();$('isbn').value=value;lookupBook(value);return;}}catch(e){}if(scanActive)requestAnimationFrame(scan);};scan();
+ }catch(e){$('scanMessage').textContent='カメラを起動できなかったよ。カメラの許可を確認するか、ISBNを手入力してね。';await stopCamera();}
+});
+$('clearData').addEventListener('click',()=>{if(!records.length)return;if(confirm('読書履歴と仮想貯金額をすべて削除する？この操作は元に戻せません。')){records=[];localStorage.removeItem(KEY);render();$('saveMessage').textContent='記録をリセットしたよ。';}});
+render();
+</script>
+</body>
+</html>
